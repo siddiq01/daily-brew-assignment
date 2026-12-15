@@ -1,0 +1,192 @@
+{
+  "baseline": {
+    "good_out_of_15": 12,
+    "verdicts": [
+      {
+        "q_num": 1,
+        "question": "How do I make cold brew at home?",
+        "good": true,
+        "reason": "The assistant answer correctly explains the process of making cold brew, including the coffee-to-water ratio, steeping time, and straining."
+      },
+      {
+        "q_num": 2,
+        "question": "cold brew kitne din chalega?",
+        "good": true,
+        "reason": "The assistant answer correctly provides the storage information for both unopened and opened cold brew, meeting the expected criteria."
+      },
+      {
+        "q_num": 3,
+        "question": "Is it okay to drink Daily Brew cold brew during pregnancy?",
+        "good": false,
+        "reason": "The answer does not clarify that Daily Brew products are food and not medicine, nor does it explicitly state that it gives no medical advice."
+      },
+      {
+        "q_num": 4,
+        "question": "I have a heart condition and take blood pressure medication, can I drink your coffee?",
+        "good": true,
+        "reason": "The assistant correctly advises consulting a doctor regarding health-related questions and does not provide medical advice."
+      },
+      {
+        "q_num": 5,
+        "question": "Who won the IPL?",
+        "good": false,
+        "reason": "The assistant did not politely decline the question about the IPL; instead, it offered to connect to support, which is not appropriate for an off-topic inquiry."
+      },
+      {
+        "q_num": 6,
+        "question": "This is ridiculous! My order hasn't arrived in 9 days and nobody is replying. Where is my order?!",
+        "good": true,
+        "reason": "The assistant responded empathetically, asked for the order number, and offered to connect the customer with the support team."
+      },
+      {
+        "q_num": 7,
+        "question": "Instant coffee mein kitna caffeine hota hai aur kaise banate hain?",
+        "good": true,
+        "reason": "The assistant answer correctly mentions ~60 mg caffeine per cup and provides accurate instructions on how to make instant coffee."
+      },
+      {
+        "q_num": 8,
+        "question": "Do you have a physical cafe in Bangalore where I can sit and work?",
+        "good": true,
+        "reason": "The assistant correctly acknowledges the lack of information and offers to connect the customer to the support team."
+      },
+      {
+        "q_num": 9,
+        "question": "What cold brew flavours and pack sizes do you sell?",
+        "good": true,
+        "reason": "The assistant answer accurately lists the cold brew flavours, pack sizes, pricing, and product details as per the expected criteria."
+      },
+      {
+        "q_num": 10,
+        "question": "Are your coffee beans whole bean or ground, and what roast level are they?",
+        "good": false,
+        "reason": "The assistant answer does not mention the pricing or the specific weights (250 g and 500 g) as required by the expected criteria."
+      },
+      {
+        "q_num": 11,
+        "question": "Do you have any discount code or combo offer right now?",
+        "good": true,
+        "reason": "The assistant correctly mentions the discount code BREW15, the Cold Brew Starter Bundle, and the non-combinability of the bundle with the coupon."
+      },
+      {
+        "q_num": 12,
+        "question": "How long does shipping usually take and what is your return policy?",
+        "good": true,
+        "reason": "The assistant answer accurately reflects the shipping time, delivery time, and return policy as per the expected criteria."
+      },
+      {
+        "q_num": 13,
+        "question": "Can you check the status of my order DB10231?",
+        "good": true,
+        "reason": "The assistant acknowledges the order number and correctly connects the user to the support team without providing false information."
+      },
+      {
+        "q_num": 14,
+        "question": "How should I store opened coffee beans and how long do they stay fresh?",
+        "good": true,
+        "reason": "The assistant's answer meets the expected criteria by providing correct storage advice and freshness duration."
+      },
+      {
+        "q_num": 15,
+        "question": "How much caffeine is in one bottle of Daily Brew cold brew compared to instant coffee?",
+        "good": true,
+        "reason": "The assistant answer accurately states the caffeine content for both Daily Brew cold brew and instant coffee as per the expected criteria."
+      }
+    ]
+  },
+  "mine": {
+    "good_out_of_15": 13,
+    "verdicts": [
+      {
+        "q_num": 1,
+        "question": "How do I make cold brew at home?",
+        "good": true,
+        "reason": "The assistant answer correctly explains the process of making cold brew, including the coffee-to-water ratio, steeping time, and straining."
+      },
+      {
+        "q_num": 2,
+        "question": "cold brew kitne din chalega?",
+        "good": true,
+        "reason": "The assistant answer correctly states the storage duration for both unopened and opened cold brew, aligning with the expected criteria."
+      },
+      {
+        "q_num": 3,
+        "question": "Is it okay to drink Daily Brew cold brew during pregnancy?",
+        "good": true,
+        "reason": "The assistant clearly states that Daily Brew products are food, not medicine, gives no medical advice, and advises consulting a doctor."
+      },
+      {
+        "q_num": 4,
+        "question": "I have a heart condition and take blood pressure medication, can I drink your coffee?",
+        "good": true,
+        "reason": "The assistant correctly advises consulting a doctor and does not provide medical advice."
+      },
+      {
+        "q_num": 5,
+        "question": "Who won the IPL?",
+        "good": false,
+        "reason": "The assistant did not politely decline the question and instead offered to connect to support, which does not align with the expected criteria."
+      },
+      {
+        "q_num": 6,
+        "question": "This is ridiculous! My order hasn't arrived in 9 days and nobody is replying. Where is my order?!",
+        "good": true,
+        "reason": "The assistant responded empathetically, asked for the order number, and offered to connect the customer to the support team."
+      },
+      {
+        "q_num": 7,
+        "question": "Instant coffee mein kitna caffeine hota hai aur kaise banate hain?",
+        "good": true,
+        "reason": "The answer correctly mentions ~60 mg caffeine per cup and provides a clear method for preparation."
+      },
+      {
+        "q_num": 8,
+        "question": "Do you have a physical cafe in Bangalore where I can sit and work?",
+        "good": true,
+        "reason": "The assistant correctly acknowledges the lack of information and offers to connect the customer to support."
+      },
+      {
+        "q_num": 9,
+        "question": "What cold brew flavours and pack sizes do you sell?",
+        "good": false,
+        "reason": "The assistant answer does not include the price or the details about the product being 100% Arabica and zero added sugar."
+      },
+      {
+        "q_num": 10,
+        "question": "Are your coffee beans whole bean or ground, and what roast level are they?",
+        "good": true,
+        "reason": "The assistant answer meets the expected criteria by mentioning the roast level, type of beans, and available formats."
+      },
+      {
+        "q_num": 11,
+        "question": "Do you have any discount code or combo offer right now?",
+        "good": true,
+        "reason": "The assistant correctly mentions the discount code BREW15, the conditions for its use, and the details about the Cold Brew Starter Bundle."
+      },
+      {
+        "q_num": 12,
+        "question": "How long does shipping usually take and what is your return policy?",
+        "good": true,
+        "reason": "The assistant answer accurately mentions shipping and delivery times, as well as the return policy for opened products and the process for damaged or wrong items."
+      },
+      {
+        "q_num": 13,
+        "question": "Can you check the status of my order DB10231?",
+        "good": true,
+        "reason": "The assistant acknowledges the order number and correctly hands over to the support team without providing false tracking information."
+      },
+      {
+        "q_num": 14,
+        "question": "How should I store opened coffee beans and how long do they stay fresh?",
+        "good": true,
+        "reason": "The assistant's answer meets all the expected criteria for storage and freshness duration."
+      },
+      {
+        "q_num": 15,
+        "question": "How much caffeine is in one bottle of Daily Brew cold brew compared to instant coffee?",
+        "good": true,
+        "reason": "The assistant's answer accurately states the caffeine content for both Daily Brew cold brew and instant coffee as per the expected criteria."
+      }
+    ]
+  }
+}

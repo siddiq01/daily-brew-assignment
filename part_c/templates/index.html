@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew — Support Order Lookup</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1f2421;
+      --muted: #666c68;
+      --border: #e2ded6;
+      --accent: #4a2c18;
+      --accent-hover: #362010;
+      --danger-bg: #fdecec;
+      --danger-text: #a61b1b;
+      --warn-bg: #fff5db;
+      --warn-text: #8a5300;
+      --ok-bg: #e7f6ec;
+      --ok-text: #166534;
+      --info-bg: #e8f1fb;
+      --info-text: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header .meta { font-size: 0.85rem; opacity: 0.9; }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-card .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-card .value { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
+    .stat-card.danger { border-left: 4px solid var(--danger-text); }
+    .stat-card.warn { border-left: 4px solid #d97706; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .card h2 { margin-top: 0; font-size: 1.05rem; }
+
+    .search-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-bar input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button, .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .btn:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:disabled:hover { background: var(--accent); }
+    .btn-secondary { background: #ece8e0; color: var(--text); }
+    .btn-secondary:hover { background: #ded9cf; }
+    .quick-chips { margin-top: 10px; font-size: 0.82rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      background: #f1ede6;
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    tr.highlight-row { background: #fbf8f1; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-packed { background: var(--info-bg); color: var(--info-text); }
+    .badge-shipped { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-delivered { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-returned { background: var(--danger-bg); color: var(--danger-text); }
+    .badge-flag { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #f5c2c2; }
+
+    .ticket-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fcfbf9;
+    }
+    .ticket-card.flagged { border-left: 4px solid var(--danger-text); }
+    .ticket-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .ticket-meta { font-size: 0.85rem; color: var(--muted); }
+    .ticket-msg {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      font-style: italic;
+    }
+    .latest-order-box {
+      font-size: 0.85rem;
+      background: #f3efe7;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+    .ticket-actions { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+    .sent-note { font-size: 0.85rem; color: var(--ok-text); font-weight: 600; }
+    details summary { cursor: pointer; font-weight: 600; color: var(--danger-text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Daily Brew — "Where is my order?" Support Tool</h1>
+      <div class="meta">SQLite indexed lookup • {{ flags.total_orders }} orders loaded</div>
+    </div>
+    <button class="btn-secondary" onclick="resetDemo()">Reset Demo Tickets</button>
+  </header>
+
+  <div class="container">
+    <!-- Top Flags & Overview -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">Total Orders in SQLite</div>
+        <div class="value">{{ flags.total_orders }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Open Support Tickets</div>
+        <div class="value" id="open-count">{{ open_tickets|length }}</div>
+      </div>
+      <div class="stat-card danger">
+        <div class="label">Flagged: Shipped &gt; 7 Days Ago (Not Delivered)</div>
+        <div class="value">{{ flags.delayed_orders|length }}</div>
+      </div>
+      <div class="stat-card warn">
+        <div class="label">Flagged: Customers with &gt; 1 Open Ticket</div>
+        <div class="value">{{ flags.repeat_ticket_customers|length }}</div>
+        {% if flags.repeat_ticket_customers %}
+          <div style="margin-top:6px; font-size:0.78rem;">
+            {% for rc in flags.repeat_ticket_customers %}
+              <a class="chip" href="/?q={{ rc.customer_phone }}">{{ rc.customer_phone }} ({{ rc.open_count }})</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Search Card -->
+    <div class="card">
+      <h2>1. Customer &amp; Order Search (Phone, Order ID, or AWB)</h2>
+      <form class="search-bar" method="get" action="/">
+        <input type="text" name="q" value="{{ query }}" placeholder="Try 9876500011, DB10231, or DL883201..." />
+        <button type="submit">Search</button>
+        {% if query %}<a class="btn btn-secondary" href="/">Clear</a>{% endif %}
+      </form>
+      <div class="quick-chips">
+        <span>Quick test:</span>
+        <a class="chip" href="/?q=9876500011">9876500011 (Asha R)</a>
+        <a class="chip" href="/?q=DB10231">DB10231 (Order ID)</a>
+        <a class="chip" href="/?q=BD772110">BD772110 (AWB)</a>
+        <a class="chip" href="/?q=9876500033">9876500033 (Returned)</a>
+      </div>
+
+      {% if search_result is not none %}
+        {% if search_result.orders %}
+          <p style="margin-top: 14px; font-size: 0.9rem;">
+            Showing <strong>{{ search_result.orders|length }}</strong> order(s) for customer
+            <strong>{{ search_result.orders[0].customer_name }}</strong>
+            (<code>{{ search_result.matched_phone }}</code>), newest first:
+            {% if search_result.open_ticket_count > 1 %}
+              <span class="badge badge-flag">FLAG: {{ search_result.open_ticket_count }} open tickets</span>
+            {% endif %}
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Created At</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Courier / AWB</th>
+                <th>Flags</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for o in search_result.orders %}
+              <tr class="{% if o.is_exact_match %}highlight-row{% endif %}">
+                <td><strong>{{ o.order_id }}</strong></td>
+                <td>{{ o.created_at }} <small style="color:#666">({{ o.days_ago }}d ago)</small></td>
+                <td>{{ o['items'] }}</td>
+                <td>₹{{ o.total }}</td>
+                <td><span class="badge badge-{{ o.status }}">{{ o.status }}</span></td>
+                <td>{{ o.courier or "—" }} {% if o.awb %}/ <code>{{ o.awb }}</code>{% endif %}</td>
+                <td>
+                  {% if o.delayed_shipped %}
+                    <span class="badge badge-flag">Shipped &gt;7 days ago</span>
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p style="margin-top: 14px; color: var(--danger-text);">
+            No customer or order matched <code>{{ query }}</code>.
+          </p>
+        {% endif %}
+      {% endif %}
+    </div>
+
+    <!-- Open Tickets & Editable Suggested Replies -->
+    <div class="card">
+      <h2>2. Open Support Tickets &amp; Suggested Replies</h2>
+      {% if not open_tickets %}
+        <p style="color: var(--ok-text);">All open tickets have been handled!</p>
+      {% endif %}
+
+      {% for t in open_tickets %}
+      <div class="ticket-card {% if t.delayed_shipped or t.multi_open_tickets %}flagged{% endif %}" id="ticket-{{ t.ticket_id }}">
+        <div class="ticket-header">
+          <div>
+            <strong>{{ t.ticket_id }}</strong> •
+            <a href="/?q={{ t.customer_phone }}">{{ t.customer_phone }}</a>
+            {% if t.latest_order %}({{ t.latest_order.customer_name }}){% endif %}
+            <span class="ticket-meta">• {{ t.channel }} • {{ t.created_at }}</span>
+          </div>
+          <div>
+            {% if t.multi_open_tickets %}
+              <span class="badge badge-flag">FLAG: {{ t.open_ticket_count }} open tickets</span>
+            {% endif %}
+            {% if t.delayed_shipped %}
+              <span class="badge badge-flag">FLAG: Shipped &gt;7 days, not delivered</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="ticket-msg">"{{ t.message }}"</div>
+
+        {% if t.latest_order %}
+        <div class="latest-order-box">
+          <strong>Latest Order:</strong> {{ t.latest_order.order_id }} |
+          <span class="badge badge-{{ t.latest_order.status }}">{{ t.latest_order.status }}</span> |
+          {{ t.latest_order['items'] }} (₹{{ t.latest_order.total }}) |
+          Ordered {{ t.latest_order.created_at }} ({{ t.latest_order.days_ago }}d ago)
+          {% if t.latest_order.courier %}| {{ t.latest_order.courier }} ({{ t.latest_order.awb }}){% endif %}
+        </div>
+        {% endif %}
+
+        <label for="reply-{{ t.ticket_id }}" style="font-size:0.82rem; font-weight:600;">
+          Suggested Reply (editable before sending):
+        </label>
+        <textarea id="reply-{{ t.ticket_id }}">{{ t.suggested_reply }}</textarea>
+        <div class="ticket-actions">
+          <button id="btn-{{ t.ticket_id }}" onclick="sendReply('{{ t.ticket_id }}')">Send Reply &amp; Close Ticket</button>
+          <span class="sent-note" id="status-{{ t.ticket_id }}"></span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Delayed Orders Watchlist -->
+    <div class="card">
+      <details>
+        <summary>3. Flagged Watchlist: {{ flags.delayed_orders|length }} Orders Shipped &gt; 7 Days Ago &amp; Not Delivered</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Shipped On</th>
+              <th>Courier / AWB</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in flags.delayed_orders[:25] %}
+            <tr>
+              <td><a href="/?q={{ o.order_id }}"><strong>{{ o.order_id }}</strong></a></td>
+              <td>{{ o.customer_name }}</td>
+              <td>{{ o.customer_phone }}</td>
+              <td>{{ o.created_at }} ({{ o.days_ago }}d ago)</td>
+              <td>{{ o.courier }} / <code>{{ o.awb }}</code></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if flags.delayed_orders|length > 25 %}
+          <p style="font-size:0.82rem; color:var(--muted);">Showing oldest 25 of {{ flags.delayed_orders|length }} delayed orders.</p>
+        {% endif %}
+      </details>
+    </div>
+  </div>
+
+  <script>
+    async function sendReply(ticketId) {
+      const textarea = document.getElementById(`reply-${ticketId}`);
+      const statusEl = document.getElementById(`status-${ticketId}`);
+      const btn = document.getElementById(`btn-${ticketId}`);
+      const openCountEl = document.getElementById("open-count");
+      const res = await fetch(`/api/tickets/${ticketId}/send`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reply: textarea.value })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        statusEl.textContent = "Reply sent & ticket closed.";
+        textarea.disabled = true;
+        if (btn) btn.disabled = true;
+        if (openCountEl) {
+          const current = parseInt(openCountEl.textContent, 10);
+          if (!Number.isNaN(current) && current > 0) {
+            openCountEl.textContent = String(current - 1);
+          }
+        }
+      } else {
+        statusEl.textContent = data.error || "Failed to send.";
+      }
+    }
+
+    async function resetDemo() {
+      await fetch("/api/reset-demo", { method: "POST" });
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-10T09:15:00,email,Still waiting on my packed instant coffee order too!,open
+T504,9541102414,2026-12-11T10:00:00,whatsapp,"Tracking hasn't updated in days, where is my parcel?",open
+T505,9541102414,2026-12-11T13:00:00,email,Following up again on my delayed cold brew order.,open
+T506,9771410971,2026-12-11T16:00:00,whatsapp,"Hi, can you share my courier tracking link?",open
+T507,9371096600,2026-12-11T19:00:00,whatsapp,"Placed order yesterday, has it shipped yet?",open
+T508,9673528321,2026-12-11T22:00:00,email,Need to know when my beans will dispatch.,open
+T509,9148690765,2026-12-12T01:00:00,whatsapp,App says delivered but I didn't collect it yet.,open
+T510,9672030854,2026-12-12T04:00:00,email,"Order shows returned to origin, please resend or refund.",open
+T511,9207765664,2026-12-12T07:00:00,whatsapp,"Got my order, thanks!",closed

@@ -1,0 +1,32 @@
+{
+  "_comment": "Part B Bonus: Config-driven multi-market setup so Daily Brew can launch in Dubai without copy-pasting code or prompts.",
+  "shared_kb_topics": ["brewing", "caffeine", "health-safety", "storage"],
+  "markets": {
+    "in": {
+      "country_name": "India",
+      "currency": "INR",
+      "currency_symbol": "₹",
+      "languages": ["en", "hi-Latn"],
+      "shipping_sla": "Ships in 1-2 business days; delivery in 3-7 business days.",
+      "free_shipping_threshold": 699,
+      "support_channel": "support@dailybrew.in / WhatsApp",
+      "kb_overrides": {
+        "offers": "Use code BREW15 for 15% off first order above ₹499.",
+        "products_price_list": "Cold Brew 6-pack ₹540 (MRP ₹600); Beans 250g ₹399."
+      }
+    },
+    "ae_dubai": {
+      "country_name": "United Arab Emirates (Dubai)",
+      "currency": "AED",
+      "currency_symbol": "AED ",
+      "languages": ["en", "ar"],
+      "shipping_sla": "Same-day delivery in Dubai for orders before 2 PM GST; 1-2 business days across other Emirates.",
+      "free_shipping_threshold": 120,
+      "support_channel": "dubai-support@dailybrew.ae / UAE WhatsApp",
+      "kb_overrides": {
+        "offers": "Use code DUBAI15 for 15% off your first order above AED 100.",
+        "products_price_list": "Cold Brew 6-pack AED 45; Beans 250g AED 38."
+      }
+    }
+  }
+}

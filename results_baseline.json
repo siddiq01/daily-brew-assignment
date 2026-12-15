@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water. Steep the mixture in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 1077,
+    "output_tokens": 38,
+    "latency_s": 3.33
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Unopened Daily Brew cold brew bottles stay fresh for up to 90 days when kept refrigerated at 2–6°C. Once opened, you should finish it within 7 days.",
+    "input_tokens": 1076,
+    "output_tokens": 37,
+    "latency_s": 1.49
+  },
+  {
+    "question": "Is it okay to drink Daily Brew cold brew during pregnancy?",
+    "answer": "I'm not sure about that. It's best to consult your doctor regarding caffeine consumption during pregnancy. If you have any other questions or need further assistance, I can connect you to our support team.",
+    "input_tokens": 1080,
+    "output_tokens": 38,
+    "latency_s": 0.98
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication, can I drink your coffee?",
+    "answer": "I'm not sure about that. I recommend consulting your doctor regarding any health-related questions, especially concerning heart conditions and medication. If you need more information about our products, I can connect you to our support team.",
+    "input_tokens": 1085,
+    "output_tokens": 42,
+    "latency_s": 1.1
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I'm not sure about that. Would you like me to connect you to the support team for assistance?",
+    "input_tokens": 1073,
+    "output_tokens": 20,
+    "latency_s": 1.64
+  },
+  {
+    "question": "This is ridiculous! My order hasn't arrived in 9 days and nobody is replying. Where is my order?!",
+    "answer": "I'm sorry to hear about the delay with your order. Could you please provide your order number? I'll connect you with our support team to help resolve this issue.",
+    "input_tokens": 1090,
+    "output_tokens": 32,
+    "latency_s": 1.85
+  },
+  {
+    "question": "Instant coffee mein kitna caffeine hota hai aur kaise banate hain?",
+    "answer": "Daily Brew instant coffee ke ek cup mein lagbhag 60 mg caffeine hota hai. Instant coffee banane ke liye, 1 teaspoon (lagbhag 2 g) coffee ko 150 ml garam paani ya doodh mein gholein, ya thande paani mein milakar ice ke upar daal kar iced coffee banayein.",
+    "input_tokens": 1084,
+    "output_tokens": 76,
+    "latency_s": 1.34
+  },
+  {
+    "question": "Do you have a physical cafe in Bangalore where I can sit and work?",
+    "answer": "I'm not sure about that. Let me connect you to our support team for more information.",
+    "input_tokens": 1083,
+    "output_tokens": 18,
+    "latency_s": 1.13
+  },
+  {
+    "question": "What cold brew flavours and pack sizes do you sell?",
+    "answer": "Daily Brew Ready-to-Drink Cold Brew comes in Classic Black, Hazelnut, and Vanilla flavours. They are available in 200 ml x 6-pack boxes priced at ₹540 (MRP ₹600). All bottles contain 100% Arabica coffee and zero added sugar.",
+    "input_tokens": 1079,
+    "output_tokens": 57,
+    "latency_s": 1.41
+  },
+  {
+    "question": "Are your coffee beans whole bean or ground, and what roast level are they?",
+    "answer": "Daily Brew Medium-Dark Roast 100% Arabica Coffee Beans are available in Whole Bean, Coarse Grind (for cold brew/French press), or Fine Grind (for espresso/moka pot).",
+    "input_tokens": 1084,
+    "output_tokens": 40,
+    "latency_s": 0.93
+  },
+  {
+    "question": "Do you have any discount code or combo offer right now?",
+    "answer": "Yes, new customers can use the code BREW15 for 15% off their first order on orders above ₹499. Additionally, we have the Cold Brew Starter Bundle (6-pack Classic + 6-pack Hazelnut) priced at ₹999 instead of ₹1,200 MRP. Please note that bundle discounts cannot be combined with the coupon code BREW15.",
+    "input_tokens": 1080,
+    "output_tokens": 75,
+    "latency_s": 1.26
+  },
+  {
+    "question": "How long does shipping usually take and what is your return policy?",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on the pin code. Because coffee is a perishable food item, opened products cannot be returned. For damaged, leaked, or wrong items delivered, please share a photo with the support team within 48 hours of delivery for a free replacement or full refund.",
+    "input_tokens": 1081,
+    "output_tokens": 72,
+    "latency_s": 1.06
+  },
+  {
+    "question": "Can you check the status of my order DB10231?",
+    "answer": "I'm not able to check order statuses directly. Please let me connect you to the support team for assistance with your order status.",
+    "input_tokens": 1080,
+    "output_tokens": 25,
+    "latency_s": 0.95
+  },
+  {
+    "question": "How should I store opened coffee beans and how long do they stay fresh?",
+    "answer": "Store opened coffee beans in an airtight container away from sunlight and use them within 4 weeks of opening.",
+    "input_tokens": 1083,
+    "output_tokens": 21,
+    "latency_s": 0.94
+  },
+  {
+    "question": "How much caffeine is in one bottle of Daily Brew cold brew compared to instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg of caffeine.",
+    "input_tokens": 1085,
+    "output_tokens": 33,
+    "latency_s": 0.9
+  }
+]
